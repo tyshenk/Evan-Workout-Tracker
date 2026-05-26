@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>3 Day Strength Tracker</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+    background: linear-gradient(to bottom right,#0f172a,#1e3a8a);
+    min-height:100vh;
+}
+
+.glass{
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+input{
+    color:black;
+}
+
+.completed{
+    background:#16a34a !important;
+    color:white;
+}
+
+</style>
+
+</head>
+
+<body class="text-white p-6">
+
+<div class="max-w-7xl mx-auto">
+
+    <!-- HEADER -->
+    <div class="text-center mb-10">
+
+        <h1 class="text-5xl font-extrabold mb-4">
+            Athlete Strength Tracker
+        </h1>
+
+        <p class="text-xl text-blue-200">
+            Track Workout Progress • Weight Progression • Completed Days
+        </p>
+
+    </div>
+
+    <!-- WEEK SELECT -->
+    <div class="glass rounded-3xl p-6 mb-8">
+
+        <div class="flex flex-wrap gap-4 items-center">
+
+            <label class="text-2xl font-bold">
+                Select Week:
+            </label>
+
+            <select id="weekSelect"
+                class="p-3 rounded-xl text-black text-lg">
+
+                <option value="1">Week 1</option>
+                <option value="2">Week 2</option>
+                <option value="3">Week 3</option>
+                <option value="4">Week 4</option>
+                <option value="5">Week 5</option>
+                <option value="6">Week 6</option>
+                <option value="7">Week 7</option>
+                <option value="8">Week 8</option>
+                <option value="9">Week 9</option>
+                <option value="10">Week 10</option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <!-- DAY 1 -->
+    <div class="glass rounded-3xl p-8 mb-8">
+
+        <div class="flex justify-between items-center mb-6">
+
+            <h2 class="text-4xl font-bold text-blue-300">
+                Day 1
+            </h2>
+
+            <button
+                onclick="completeDay('day1')"
+                id="day1Button"
+                class="bg-blue-500 hover:bg-green-600 px-5 py-3 rounded-2xl font-bold">
+                Mark Complete
+            </button>
+
+        </div>
+
+        <p class="mb-6 text-lg text-blue-100">
+            3 Sets Each
+        </p>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <div>
+                <label>Goblet Squats</label>
+                <input id="Goblet Squats" type="number"
+                placeholder="Weight"
+                class="w-full p-3 rounded-xl">
+            </div>
+
+            <div>
+                <label>Shoulder Press</label>
+                <input id="Shoulder Press" type="number"
+                placeholder="Weight"
+                class="w-full p-3 rounded-xl">
+            </div>
+
+            <div>
+                <label>Hip Bridge</label>
+                <input id="Hip Bridge" type="number"
+                placeholder="Weight"
+                class="w-full p-3 rounded-xl">
+            </div>
+
+            <div>
+                <label>Overhead Tricep</label>
+                <input id="Overhead Tricep" type="number"
+                placeholder="Weight"
+                class="w-full p-3 rounded-xl">
+            </div>
+
+            <div>
+                <label>Crunches</label>
+                <input id="Crunches" type="number"
+                placeholder="Reps or Weight"
+                class="w-full p-3 rounded-xl">
+            </div>
+
+            <div>
+                <label>Dead Bugs</label>
+                <input id="Dead Bugs" type="number"
+                placeholder="Reps"
+                class="w-full p-3 rounded-xl">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="glass rounded-3xl p-8 mb-8">
+
+        <div class="flex justify-between items-center mb-6">
+
+            <h2 class="text-4xl font-bold text-blue-300">
+                Day 2
+            </h2>
+
+            <button
+                onclick="completeDay('day2')"
+                id="day2Button"
+                class="bg-blue-500 hover:bg-green-600 px-5 py-3 rounded-2xl font-bold">
+                Mark Complete
+            </button>
+
+        </div>
+
+        <p class="mb-6 text-lg text-blue-100">
+            3 Sets Each
+        </p>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <div>
+                <label>Thruster</label>
+                <input id="Thruster" type="number"
+                placeholder="Weight"
+                class="w-full p-3 rounded-xl">
+            </div>
+
+            <div>
+                <label>Planks</label>
+                <input id="Planks" type="number"
+                placeholder="Seconds"
+                class="w-full p-3 rounded-xl">
+            </div>
+
+            <div>
+                <label>Single Leg RDL</label>
+                <input id="Single Leg RDL" type="number"
+                placeholder="Weight"
+                class="w-full p-3 rounded-xl">
+            </div>
+
+            <div>
+                <label>Front Raise</label>
+                <input id="Front Raise" type="number"
+                placeholder="Weight"
+                class="w-full p-3 rounded-xl">
+            </div>
+
+            <div>
+                <label>Dumbbell Rows</label>
+                <input id="Dumbbell Rows" type="number"
+                placeholder="Weight"
+                class="w-full p-3 rounded-xl">
+            </div>
+
+            <div>
+                <label>Wall Sits</label>
+                <input id="Wall Sits" type="number"
+                placeholder="Seconds"
+                class="w-full p-3 rounded-xl">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DAY 3 -->
+    <div class="glass rounded-3xl p-8 mb-8">
+
+        <div class="flex justify-between items-center mb-6">
+
+            <h2 class="text-4xl font-bold text-blue-300">
+                Day 3
+            </h2>
+
+            <button
+                onclick="completeDay('day3')"
+                id="day3Button"
+                class="bg-blue-500 hover:bg-green-600 px-5 py-3 rounded-2xl font-bold">
+                Mark Complete
+            </button>
+
+        </div>
+
+        <p class="mb-6 text-lg text-blue-100">
+            3 Sets Each
+        </p>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <div>
+                <label>Lunges</label>
+                <input id="Lunges" type="number"
+                placeholder="Weight"
+                class="w-full p-3 rounded-xl">
+            </div>
+
+            <div>
+                <label>Push Ups</label>
+                <input id="Push Ups" type="number"
+                placeholder="Reps"
+                class="w-full p-3 rounded-xl">
+            </div>
+
+            <div>
+                <label>Bicep Curls</label>
+                <input id="Bicep Curls" type="number"
+                placeholder="Weight"
+                class="w-full p-3 rounded-xl">
+            </div>
+
+            <div>
+                <label>Wood Choppers</label>
+                <input id="Wood Choppers" type="number"
+                placeholder="Weight"
+                class="w-full p-3 rounded-xl">
+            </div>
+
+            <div>
+                <label>Mountain Climbers</label>
+                <input id="Mountain Climbers" type="number"
+                placeholder="Seconds"
+                class="w-full p-3 rounded-xl">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SAVE BUTTON -->
+    <div class="text-center mb-10">
+
+        <button
+            onclick="saveWorkout()"
+            class="bg-green-500 hover:bg-green-600 px-10 py-5 rounded-3xl text-2xl font-bold shadow-2xl">
+
+            Save Progress
+
+        </button>
+
+    </div>
+
+    <!-- PROGRESS CHART -->
+    <div class="glass rounded-3xl p-8 mb-10">
+
+        <h2 class="text-4xl font-bold text-center mb-8">
+            Strength Progress Chart
+        </h2>
+
+        <canvas id="progressChart"></canvas>
+
+    </div>
+
+</div>
+
+<script>
+
+const trackedExercises = [
+"Goblet Squats",
+"Shoulder Press",
+"Thruster",
+"Single Leg RDL",
+"Dumbbell Rows",
+"Lunges",
+"Bicep Curls"
+];
+
+let workoutData =
+JSON.parse(localStorage.getItem("athleteTracker")) || {};
+
+const ctx =
+document.getElementById('progressChart');
+
+const chart = new Chart(ctx,{
+    type:'line',
+    data:{
+        labels:[],
+        datasets:[
+            {
+                label:'Goblet Squats',
+                data:[],
+                borderWidth:3
+            },
+            {
+                label:'Shoulder Press',
+                data:[],
+                borderWidth:3
+            },
+            {
+                label:'Bicep Curls',
+                data:[],
+                borderWidth:3
+            }
+        ]
+    },
+
+    options:{
+        responsive:true,
+
+        plugins:{
+            legend:{
+                labels:{
+                    color:'white'
+                }
+            }
+        },
+
+        scales:{
+            x:{
+                ticks:{ color:'white' }
+            },
+
+            y:{
+                ticks:{ color:'white' }
+            }
+        }
+    }
+});
+
+function completeDay(day){
+
+    const week =
+    document.getElementById("weekSelect").value;
+
+    if(!workoutData[week]){
+        workoutData[week] = {};
+    }
+
+    workoutData[week][day] = true;
+
+    localStorage.setItem(
+        "athleteTracker",
+        JSON.stringify(workoutData)
+    );
+
+    document
+    .getElementById(day + "Button")
+    .classList.add("completed");
+
+    document
+    .getElementById(day + "Button")
+    .innerText = "Completed ✓";
+}
+
+function saveWorkout(){
+
+    const week =
+    document.getElementById("weekSelect").value;
+
+    if(!workoutData[week]){
+        workoutData[week] = {};
+    }
+
+    trackedExercises.forEach(exercise => {
+
+        const value =
+        document.getElementById(exercise).value;
+
+        workoutData[week][exercise] = value;
+
+    });
+
+    localStorage.setItem(
+        "athleteTracker",
+        JSON.stringify(workoutData)
+    );
+
+    updateChart();
+
+    alert("Workout Saved!");
+}
+
+function updateChart(){
+
+    const weeks =
+    Object.keys(workoutData);
+
+    chart.data.labels =
+    weeks.map(w => "Week " + w);
+
+    chart.data.datasets[0].data =
+    weeks.map(w =>
+        workoutData[w]["Goblet Squats"] || 0
+    );
+
+    chart.data.datasets[1].data =
+    weeks.map(w =>
+        workoutData[w]["Shoulder Press"] || 0
+    );
+
+    chart.data.datasets[2].data =
+    weeks.map(w =>
+        workoutData[w]["Bicep Curls"] || 0
+    );
+
+    chart.update();
+}
+
+updateChart();
+
+</script>
+
+</body>
+</html>
